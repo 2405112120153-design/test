@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShubhSwag - Premium Fashion Brand</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Playfair Display', serif;
+            background-color: #f5f1ed;
+            color: #333;
+        }
+
+        /* Header Section */
+        header {
+            background-color: #fff;
+            padding: 20px 0;
+            border-bottom: 2px solid #8b4545;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-left: 40px;
+            padding-right: 40px;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            color: #8b4545;
+            letter-spacing: 3px;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            transition: color 0.3s;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            color: #8b4545;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 20px;
+            font-size: 18px;
+        }
+
+        .header-icons a {
+            color: #333;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #8b4545 0%, #a85555 100%);
+            padding: 60px 40px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            align-items: center;
+            min-height: 500px;
+        }
+
+        .hero-image-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            aspect-ratio: 3/4;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 48px;
+            font-weight: bold;
+            text-align: center;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+        }
+
+        .hero-image-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .hero-image-card span {
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Center Logo */
+        .hero-center-logo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 40px;
+            color: #fff;
+            opacity: 0.9;
+            z-index: 10;
+        }
+
+        /* Featured Collections Section */
+        .featured {
+            padding: 60px 40px;
+            background-color: #f5f1ed;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 40px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #8b4545;
+            display: inline-block;
+        }
+
+        .collections-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        .collection-card {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+
+        .collection-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .collection-image {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #e8c4b8 0%, #d4a89a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .collection-info {
+            padding: 20px;
+        }
+
+        .collection-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .collection-price {
+            font-size: 16px;
+            color: #8b4545;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .view-btn {
+            background-color: #8b4545;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background-color 0.3s;
+        }
+
+        .view-btn:hover {
+            background-color: #6b3535;
+        }
+
+        /* About & Collections Section */
+        .about-collections {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 40px;
+            padding: 60px 40px;
+            background-color: #fff;
+            align-items: start;
+        }
+
+        .about-box {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .about-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #e8c4b8 0%, #d4a89a 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 100px;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .about-text {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #666;
+        }
+
+        .collection-columns {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .collection-column-item {
+            text-align: center;
+        }
+
+        .collection-column-item h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .collection-column-item p {
+            font-size: 12px;
+            color: #999;
+            line-height: 1.6;
+        }
+
+        /* Testimonial Section */
+        .testimonial {
+            background-color: #f5f1ed;
+            padding: 40px;
+            border-radius: 8px;
+        }
+
+        .testimonial-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #8b4545;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .testimonial-text {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-bottom: 12px;
+            font-size: 13px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .testimonial-btn {
+            width: 100%;
+            background-color: #8b4545;
+            color: #fff;
+            border: none;
+            padding: 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 12px;
+            transition: background-color 0.3s;
+        }
+
+        .testimonial-btn:hover {
+            background-color: #6b3535;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #3d2626;
+            color: #fff;
+            padding: 50px 40px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        footer h3 {
+            font-size: 16px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        footer a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        footer a:hover {
+            color: #fff;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .footer-social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            margin-bottom: 0;
+            transition: background-color 0.3s;
+        }
+
+        .footer-social a:hover {
+            background-color: #8b4545;
+        }
+
+        .footer-bottom {
+            grid-column: 1 / -1;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 30px;
+            text-align: center;
+            font-size: 12px;
+            color: #999;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .collections-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .hero {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-collections {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+            }
+
+            .collections-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .about-collections {
+                grid-template-columns: 1fr;
+            }
+
+            footer {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">✨ SHUBHSWAG</div>
+        <nav>
+            <a href="#home">HOME</a>
+            <a href="#collection">COLLECTION</a>
+            <a href="#collections">COLLECTIONS</a>
+            <a href="#about">ABOUT US</a>
+            <a href="#contact">CONTACT</a>
+        </nav>
+        <div class="header-icons">
+            <a href="#">🔍</a>
+            <a href="#">👤</a>
+            <a href="#">🛍️</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-image-card">
+            <span>👗</span>
+        </div>
+        <div class="hero-image-card">
+            <span>👔</span>
+        </div>
+        <div class="hero-image-card" style="grid-column: 2; grid-row: 1;">
+            <div class="hero-center-logo">SHUBHSWAG</div>
+        </div>
+        <div class="hero-image-card">
+            <span>💎</span>
+        </div>
+        <div class="hero-image-card">
+            <span>✨</span>
+        </div>
+    </section>
+
+    <!-- Featured Collections -->
+    <section class="featured">
+        <h2 class="section-title">FEATURED COLLECTIONS</h2>
+        <div class="collections-grid">
+            <div class="collection-card">
+                <div class="collection-image">👗</div>
+                <div class="collection-info">
+                    <div class="collection-name">Elegant Sarees</div>
+                    <div class="collection-price">₹2,999</div>
+                    <button class="view-btn">VIEW</button>
+                </div>
+            </div>
+            <div class="collection-card">
+                <div class="collection-image">🎀</div>
+                <div class="collection-info">
+                    <div class="collection-name">Fusion Wear</div>
+                    <div class="collection-price">₹1,999</div>
+                    <button class="view-btn">VIEW</button>
+                </div>
+            </div>
+            <div class="collection-card">
+                <div class="collection-image">💄</div>
+                <div class="collection-info">
+                    <div class="collection-name">Bridal Edit</div>
+                    <div class="collection-price">₹4,999</div>
+                    <button class="view-btn">VIEW</button>
+                </div>
+            </div>
+            <div class="collection-card">
+                <div class="collection-image">✨</div>
+                <div class="collection-info">
+                    <div class="collection-name">Festive Vibes</div>
+                    <div class="collection-price">₹3,499</div>
+                    <button class="view-btn">VIEW</button>
+                </div>
+            </div>
+            <div class="collection-card">
+                <div class="collection-image">👑</div>
+                <div class="collection-info">
+                    <div class="collection-name">Premium Line</div>
+                    <div class="collection-price">₹5,999</div>
+                    <button class="view-btn">VIEW</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About & Collections -->
+    <section class="about-collections">
+        <div class="about-box">
+            <h2 class="about-title">ABOUT US</h2>
+            <div class="about-image">👥</div>
+            <p class="about-text">
+                ShubhSwag brings you the finest curated collection of traditional and contemporary fashion. Our mission is to celebrate Indian heritage through premium quality garments and accessories.
+            </p>
+        </div>
+
+        <div class="about-box">
+            <h2 class="about-title" style="visibility: hidden;">.</h2>
+            <div class="collection-columns">
+                <div class="collection-column-item">
+                    <h3>Heritage Collection</h3>
+                    <p>Traditional designs with modern aesthetics, crafted with premium fabrics</p>
+                </div>
+                <div class="collection-column-item">
+                    <h3>Contemporary Edit</h3>
+                    <p>Bold, trendy pieces for the modern fashion enthusiast</p>
+                </div>
+                <div class="collection-column-item">
+                    <h3>Sustainable Fashion</h3>
+                    <p>Eco-friendly materials and ethical production practices</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="about-box">
+            <div class="testimonial">
+                <h3 class="testimonial-title">Stay Updated</h3>
+                <p class="testimonial-text">Subscribe to our newsletter for exclusive offers and new collection launches.</p>
+                <input type="email" class="testimonial-input" placeholder="Enter your email">
+                <input type="email" class="testimonial-input" placeholder="Full name">
+                <button class="testimonial-btn">Subscribe</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div>
+            <h3>About ShubhSwag</h3>
+            <p>Discover the perfect blend of tradition and modernity with our exclusive collection of premium fashion.</p>
+            <div class="footer-social">
+                <a href="#">f</a>
+                <a href="#">🔗</a>
+                <a href="#">📱</a>
+                <a href="#">📷</a>
+            </div>
+        </div>
+        <div>
+            <h3>Quick Links</h3>
+            <a href="#">Home</a>
+            <a href="#">Collections</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+        </div>
+        <div>
+            <h3>Customer Service</h3>
+            <a href="#">Track Order</a>
+            <a href="#">Return Policy</a>
+            <a href="#">FAQ</a>
+            <a href="#">Shipping Info</a>
+        </div>
+        <div>
+            <h3>Contact</h3>
+            <a href="#">support@shubhswag.com</a>
+            <a href="#">+91 (XXX) XXX-XXXX</a>
+            <a href="#">Chennai, India</a>
+            <p style="margin-top: 20px; font-size: 11px; color: #999;">© 2025 ShubhSwag. All rights reserved.</p>
+        </div>
+        <div class="footer-bottom">
+            <p>Designed with ❤️ for fashion enthusiasts | Privacy Policy | Terms & Conditions</p>
+        </div>
+    </footer>
+</body>
+</html>
